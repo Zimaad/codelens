@@ -4,11 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CodeLens — Codebase Explainer</title>
-    <meta name="description" content="CodeLens helps you explore and understand any codebase with AI-powered analysis and interactive visualizations." />
+    <title>CodeLens: see how a codebase fits together</title>
+    <meta name="description" content="Paste a GitHub repository. CodeLens draws it as a floor plan, traces which files depend on which, and answers questions with links to the lines." />
+    <meta name="theme-color" content="#dfe6df" />
+    <link rel="preload" href="/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // Before first paint, so the page never flashes the wrong theme.
+      try {
+        const saved = localStorage.getItem('codelens:theme');
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
   </head>
   <body>
     <div id="root"></div>

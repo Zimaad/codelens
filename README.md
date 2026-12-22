@@ -1,88 +1,52 @@
-# 👁️ CODELENS
-### Deep Code Intelligence • Noir Visual Exploration • AI-Powered Insights
+# CodeLens
 
-[![Vite](https://img.shields.io/badge/Vite-8.0-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![React](https://img.shields.io/badge/React-19.0-61DAFB?style=flat&logo=react&logoColor=white)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+See how a codebase fits together. Open a public GitHub repository and CodeLens draws every file as a room on a floor plan, traces the imports between them, and answers questions with links to the lines.
 
-**CodeLens** is a high-performance, AI-native codebase exploration platform built for modern engineering teams. It transforms complex repositories into intuitive, navigable visual landscapes, combining low-latency file exploration with deep LLM-powered intelligence.
+- **Plan.** Room size follows file size, and colour shows how many files use it. Point at a room to trace its imports. Select a folder's wall to go inside.
+- **Links.** What a file uses and what uses it, one step at a time.
+- **Code.** Read any file, with its imports as links.
+- **Ask.** Answers come from the code itself, and each citation opens the line.
 
----
+It reads imports in JavaScript, TypeScript, Python, Go, Rust, Java, Kotlin, C# and Swift, among others. See `src/lib/languages.js`.
 
-## ✨ Key Features
+## Run it
 
-- **🌑 Noir Terminal Aesthetic**: A premium, high-contrast dark theme designed for focus and aesthetic excellence.
-- **📂 Interactive File Explorer**: High-speed codebase navigation with tree-view hierarchy and contextual file details.
-- **🤖 Intelligence Chat Interface**: Integrated AI assistant to query your codebase, understand logic flows, and refactor code on the fly.
-- **📊 Dependency Visualization**: Real-time dependency graph rendering using D3.js to map out architecture and identify bottlenecks.
-- **⚡ Performance-First Architecture**: Built on **Vite 8** and **React 19** for near-instant rendering and a smooth user experience.
-- **🌐 Global Pulse View**: Interactive 3D globe visualization (via Cobe) for a state-of-the-art telemetry feel.
+You need Node 22 or newer.
 
----
+```bash
+npm install
+npm run dev
+```
 
-## 🛠️ Technology Stack
+The plan, links and code work without any keys. Questions need a [Groq](https://console.groq.com) key in `.env`:
 
-- **Framework**: [React 19](https://react.dev/)
-- **Build Tool**: [Vite 8](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (with advanced HSL color system)
-- **Visualization**: [D3.js](https://d3js.org/) & [Cobe](https://github.com/shuding/cobe)
-- **Routing**: [React Router 6](https://reactrouter.com/)
-- **Animations**: CSS Variables + Tailwind Transitions
+```env
+GROQ_API_KEY=your_key
+```
 
----
+Add `GROQ_API_KEY2`, `GROQ_API_KEY3` and so on to share the load between keys. Never start the name with `VITE_`: that prefix is how keys end up in the browser.
 
-## 🚀 Getting Started
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Development server, including `/api/chat` |
+| `npm test` | Tests for the import reader and the chat endpoint |
+| `npm run build` | Production build into `dist` |
+| `node scripts/inspect.mjs owner/repo` | Prints what the import reader finds in a repository |
 
-### Prerequisites
+## Deploy
 
-- [Node.js](https://nodejs.org/) (v18.0 or higher)
-- [NPM](https://www.npmjs.com/) or [Yarn](https://yarnpkg.com/)
+Built for Vercel: `api/chat.js` is the chat function and `vercel.json` sends page addresses to the app. Set `GROQ_API_KEY` in the project's environment variables.
 
-### Installation
+## How it is laid out
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Zimaad/codelens.git
-   cd codelens
-   ```
+| Folder | Holds |
+| --- | --- |
+| `src/lib` | GitHub loading, import reading, the link graph, plan layout, picking code for a question |
+| `src/pages`, `src/components` | The interface |
+| `server/chat.js` | Asks Groq, moves to the next key or model on failure, limits each visitor |
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+[AUDIT.md](AUDIT.md) lists what was wrong with the first version and what is still open.
 
-3. **Set up Environment Variables**
-   Create a `.env` file in the root directory:
-   ```env
-   VITE_AI_API_KEY=your_api_key_here
-   ```
+## License
 
-4. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-
----
-
-## 📸 Core Modules
-
-- **Project Intake**: Robust URL verification and repository fetching logic.
-- **Analysis Pipeline**: Visual feedback loop for codebase indexing.
-- **Dashboard**: Unified workspace for code exploration and chat interaction.
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please open an issue or submit a pull request for any improvements or bug fixes.
-
----
-
-## 📝 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
-<p align="center">
-  Built with obsession by <strong>Zimaad</strong>
-</p>
+MIT
