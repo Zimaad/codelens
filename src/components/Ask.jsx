@@ -50,7 +50,7 @@ export default function Ask({ messages, busy, error, ready, exists, onAsk, onCit
   const log = useRef(null);
   useEffect(() => {
     const box = log.current, asked = box?.querySelectorAll('.you');
-    if (asked?.length) box.scrollTo({ top: asked[asked.length - 1].offsetTop - 16, behavior: 'smooth' });
+    if (asked?.length) box.scrollTo({ top: asked[asked.length - 1].offsetTop - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }, [messages.length]);
   const send = async (question) => {
     if (!question.trim() || busy) return;

@@ -1,10 +1,14 @@
+import Icon from './Icon';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 export function Logo() {
   return (
     <Link to="/" className="logo" aria-label="CodeLens, home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M0 0h32v32H0z" fill="var(--ink)" /><path d="M3 3h14v17H3zM20 3h9v9h-9zM3 23h14v6H3z" fill="var(--floor)" /><path d="M20 15h9v14h-9z" fill="var(--mark)" /></svg>
+      <svg viewBox="0 0 32 34" fill="currentColor" aria-hidden="true">
+        <path d="m16 0 15 8.5L16 17 1 8.5Z" fill="var(--mark)" />
+        <path d="m1 12 13.5 7.7V34L1 26.3zm30 0-13.5 7.7V34L31 26.3z" />
+      </svg>
       CodeLens
     </Link>
   );
@@ -20,5 +24,6 @@ export function ThemeButton() {
     } catch { /* The choice just will not be remembered. */ }
     setTheme(next);
   };
-  return <button type="button" className="plain" onClick={flip}>{theme === 'dark' ? 'Light' : 'Dark'}</button>;
+  const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
+  return <button type="button" className="theme-button" onClick={flip} aria-label={label} title={label}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={19} /></button>;
 }

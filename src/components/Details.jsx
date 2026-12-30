@@ -47,7 +47,7 @@ export function FileDetails({ repo, path, size, file, graph, partial, ready, onS
       {file?.symbols.length > 0 && (
         <section>
           <h3>Inside</h3>
-          <ul className="outline">{file.symbols.slice(0, 120).map((s) => <li key={`${s.name}${s.line}`} data-kind={s.kind}><button type="button" onClick={() => onOpen(path, s.line)}><code>{s.name}</code><span>{s.kind}</span><span>{s.line}</span></button></li>)}</ul>
+          <ul className="symbols">{file.symbols.slice(0, 120).map((s) => <li key={`${s.name}${s.line}`} data-kind={s.kind}><button type="button" onClick={() => onOpen(path, s.line)}><code>{s.name}</code><span>{s.kind}</span><span>{s.line}</span></button></li>)}</ul>
         </section>
       )}
     </div>

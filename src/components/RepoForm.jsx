@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { useId, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { parseRepoInput } from '../lib/github';
@@ -23,8 +24,9 @@ export default function RepoForm({ autoFocus = false, label = 'GitHub repository
     <form className="repo-form" onSubmit={submit} noValidate>
       <label htmlFor={id}>{label}</label>
       <div>
-        <input id={id} value={value} onChange={(e) => { setValue(e.target.value); setError(''); }} placeholder="owner/repo or a GitHub link" autoFocus={autoFocus} autoComplete="off" autoCapitalize="off" spellCheck="false" aria-invalid={Boolean(error)} aria-describedby={`${id}-error`} />
-        <Btn type="submit">Draw it</Btn>
+        <Icon name="github" size={22} />
+        <input id={id} value={value} onChange={(e) => { setValue(e.target.value); setError(''); }} placeholder="GitHub URL or owner/repo" autoFocus={autoFocus} autoComplete="off" autoCapitalize="off" spellCheck="false" aria-invalid={Boolean(error)} aria-describedby={`${id}-error`} />
+        <Btn type="submit">Explore <Icon name="arrow" /></Btn>
       </div>
       <p id={`${id}-error`} role="alert">{error}</p>
     </form>

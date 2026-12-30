@@ -1,20 +1,17 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment } from 'react';
+import { useReveal } from '../hooks/useReveal';
 
 /** A heading whose words rise into place when it scrolls into view. */
 export default function Words({ as: Tag = 'h2', text, className = '' }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-in');
-      observer.disconnect();
-    }, { threshold: 0.2 });
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const ref = useReveal();
+  let index = 0;
   return (
-    <Tag ref={ref} className={`words ${className}`}>
-      {text.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<span className="w"><span style={{ '--i': i }}>{word}</span></span></Fragment>)}
+    <Tag ref={ref} aria-label={text.replaceAll('\n', ' ')} className={`words ${className}`}>
+      {text.split('\n').map((line, row) => (
+        <span key={row} className="phrase">
+          {line.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<span className="w"><span style={{ '--i': index++ }}>{word}</span></span></Fragment>)}
+        </span>
+      ))}
     </Tag>
   );
 }
